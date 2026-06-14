@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>+100 Planilhas de Treinos Prontas | R$ 5,90</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --fire: #FF4500;
+    --fire-light: #FF6B35;
+    --gold: #FFD700;
+    --gold-dark: #FFA500;
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #181818;
+    --text: #F0F0F0;
+    --muted: #777;
+    --green: #22C55E;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* ── STICKY BAR ── */
+  .sticky-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--fire);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .sticky-bar span {
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .countdown {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .countdown-unit {
+    background: rgba(0,0,0,0.35);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown-sep { font-weight: 800; }
+  .sticky-cta {
+    background: var(--gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 7px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    transition: transform 0.2s;
+  }
+  .sticky-cta:hover { transform: scale(1.04); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 110px 20px 64px;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,69,0,0.12);
+    border: 1px solid rgba(255,69,0,0.4);
+    color: #FF7A50;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.8rem, 11vw, 7.5rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .hero h1 .line-fire { color: var(--fire); display: block; }
+  .hero h1 .line-gold { color: var(--gold); display: block; }
+  .hero-sub {
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    color: #aaa;
+    max-width: 580px;
+    margin: 22px auto 38px;
+    line-height: 1.7;
+  }
+  .hero-sub strong { color: #fff; }
+  .hero-price-wrap {
+    background: linear-gradient(135deg, #161616, #1e1e1e);
+    border: 2px solid rgba(255,69,0,0.5);
+    border-radius: 18px;
+    padding: 28px 32px;
+    max-width: 380px;
+    margin: 0 auto 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-price-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,69,0,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .price-from { font-size: 0.95rem; color: var(--muted); text-decoration: line-through; margin-bottom: 2px; }
+  .price-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-main sup { font-size: 2rem; vertical-align: super; }
+  .price-note { font-size: 0.82rem; color: #666; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 18px 40px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+  }
+  .btn-fire {
+    background: linear-gradient(135deg, #FF4500, #FF6B35);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(255,69,0,0.4);
+  }
+  .btn-fire:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,69,0,0.55); }
+  .btn-gold {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    box-shadow: 0 8px 30px rgba(255,165,0,0.4);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,165,0,0.55); color: #000; }
+  @keyframes pulse-fire {
+    0%,100% { box-shadow: 0 8px 30px rgba(255,69,0,0.4); }
+    50% { box-shadow: 0 8px 50px rgba(255,69,0,0.7), 0 0 0 10px rgba(255,69,0,0.08); }
+  }
+  @keyframes pulse-gold {
+    0%,100% { box-shadow: 0 8px 30px rgba(255,165,0,0.4); }
+    50% { box-shadow: 0 8px 50px rgba(255,165,0,0.7), 0 0 0 10px rgba(255,165,0,0.08); }
+  }
+  .btn-fire.pulse { animation: pulse-fire 2.4s infinite; }
+  .btn-gold.pulse { animation: pulse-gold 2.4s infinite; }
+
+  .security-note {
+    margin-top: 12px;
+    font-size: 0.79rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ── PROOF BAR ── */
+  .proof-bar {
+    background: var(--bg2);
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 28px 20px;
+  }
+  .proof-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .proof-stat { text-align: center; }
+  .proof-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: var(--fire);
+    line-height: 1;
+  }
+  .proof-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* ── SHARED SECTION ── */
+  .section { padding: 72px 20px; }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+  .section-tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: #888;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* ── PAIN ── */
+  .pain-bg { background: var(--bg2); text-align: center; }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pain-card {
+    background: var(--bg3);
+    border: 1px solid #242424;
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    text-align: left;
+    transition: border-color 0.3s;
+  }
+  .pain-card:hover { border-color: rgba(255,69,0,0.4); }
+  .pain-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+  .pain-card h3 { font-size: 0.95rem; font-weight: 700; color: #ddd; margin-bottom: 8px; }
+  .pain-card p { font-size: 0.82rem; color: #666; line-height: 1.55; }
+
+  /* ── SOLUTION ── */
+  .solution-box {
+    background: linear-gradient(135deg, rgba(255,69,0,0.1), rgba(255,120,0,0.06));
+    border: 1px solid rgba(255,69,0,0.25);
+    border-radius: 18px;
+    padding: 44px 40px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .solution-box h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    margin-bottom: 14px;
+    line-height: 1;
+  }
+  .solution-box p { font-size: 1.05rem; color: #999; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+  .solution-box strong { color: #fff; }
+
+  /* ── INSIDE ── */
+  .inside-bg { background: var(--bg2); text-align: center; }
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 48px;
+  }
+  .inside-card {
+    background: var(--bg3);
+    border: 1px solid #222;
+    border-radius: var(--radius);
+    padding: 32px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .inside-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire), var(--fire-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .inside-card:hover { border-color: var(--fire); transform: translateY(-4px); }
+  .inside-card:hover::before { opacity: 1; }
+  .inside-emoji { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+  .inside-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--fire);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .inside-name { font-size: 0.9rem; font-weight: 700; color: #ddd; margin-bottom: 10px; }
+  .inside-desc { font-size: 0.79rem; color: #666; line-height: 1.55; }
+
+  /* ── BONUSES ── */
+  .bonus-pill {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 40px;
+  }
+  .bonus-card {
+    background: linear-gradient(145deg, #141409, #1c1a00);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .bonus-card:hover { border-color: rgba(255,215,0,0.5); }
+  .bonus-ghost {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,215,0,0.07);
+    position: absolute;
+    top: 4px; right: 12px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .bonus-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,215,0,0.5); margin-bottom: 12px; }
+  .bonus-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; line-height: 1.3; }
+  .bonus-card p { font-size: 0.82rem; color: #998; line-height: 1.55; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-bg { background: var(--bg2); text-align: center; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 48px;
+  }
+  .testi-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid #252525;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .testi-card:hover { transform: scale(1.02); border-color: var(--fire); }
+  .testi-card img { width: 100%; height: auto; display: block; }
+
+  /* ── HOW ── */
+  .how-center { text-align: center; }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 52px;
+    position: relative;
+  }
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: calc(16% + 32px); right: calc(16% + 32px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--fire), var(--fire-light));
+    opacity: 0.3;
+  }
+  .step { padding: 0 20px 0; text-align: center; }
+  .step-circle {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--fire), var(--fire-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: #fff;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 24px rgba(255,69,0,0.35);
+    position: relative;
+    z-index: 1;
+  }
+  .step h3 { font-size: 0.95rem; font-weight: 700; color: #eee; margin-bottom: 8px; }
+  .step p { font-size: 0.82rem; color: #666; line-height: 1.55; }
+
+  /* ── PRICE BOX ── */
+  .price-section-bg { background: var(--bg2); text-align: center; }
+  .price-box {
+    background: linear-gradient(145deg, #111, #191919);
+    border: 2px solid var(--fire);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,69,0,0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .discount-label {
+    display: inline-block;
+    background: var(--fire);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+  .price-product { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: #fff; margin-bottom: 8px; }
+  .price-was { font-size: 0.95rem; color: var(--muted); text-decoration: line-through; margin-bottom: 6px; }
+  .price-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5.8rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-big sup { font-size: 2.2rem; vertical-align: super; }
+  .price-access { font-size: 0.85rem; color: #666; margin-bottom: 28px; }
+  .includes-list { list-style: none; text-align: left; margin-bottom: 28px; }
+  .includes-list li {
+    padding: 9px 0;
+    font-size: 0.88rem;
+    color: #bbb;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .includes-list li:last-child { border-bottom: none; }
+  .check { color: var(--green); font-size: 0.95rem; }
+
+  /* ── GUARANTEE ── */
+  .guarantee-wrap { text-align: center; padding: 64px 20px; }
+  .guarantee-box {
+    background: linear-gradient(135deg, rgba(34,197,94,0.07), rgba(34,197,94,0.03));
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 18px;
+    padding: 48px 40px;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .guarantee-icon { font-size: 3.5rem; margin-bottom: 16px; display: block; }
+  .guarantee-box h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--green); margin-bottom: 14px; }
+  .guarantee-box p { font-size: 0.92rem; color: #888; line-height: 1.7; }
+
+  /* ── FAQ ── */
+  .faq-bg { background: var(--bg2); padding: 72px 20px; }
+  .faq-inner { max-width: 660px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid #1e1e1e; }
+  .faq-btn {
+    width: 100%; background: none; border: none;
+    color: #ddd; font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem; font-weight: 600;
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; text-align: left;
+    transition: color 0.2s;
+  }
+  .faq-btn:hover { color: var(--fire); }
+  .faq-plus { font-size: 1.3rem; color: var(--fire); transition: transform 0.3s; flex-shrink: 0; }
+  .faq-item.open .faq-plus { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-item.open .faq-answer { max-height: 200px; }
+  .faq-answer p { padding-bottom: 20px; font-size: 0.86rem; color: #777; line-height: 1.7; }
+
+  /* ── FINAL CTA ── */
+  .final-section {
+    padding: 88px 20px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,69,0,0.07) 0%, transparent 70%);
+  }
+  .final-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 0.9;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .final-section h2 .fire { color: var(--fire); }
+  .final-section p { font-size: 1rem; color: #888; max-width: 500px; margin: 0 auto 38px; line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #000;
+    border-top: 1px solid #161616;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  footer p { font-size: 0.76rem; color: #333; line-height: 1.7; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HERO ENTRANCE ── */
+  @keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content { animation: heroIn 0.9s ease forwards; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .sticky-bar { gap: 8px; padding: 9px 14px; }
+    .sticky-bar span { font-size: 0.72rem; }
+    .steps-row { grid-template-columns: 1fr; }
+    .steps-row::before { display: none; }
+    .price-box { padding: 32px 22px; }
+    .guarantee-box { padding: 32px 22px; }
+    .solution-box { padding: 32px 22px; }
+    .proof-bar-inner { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────── STICKY BAR ──────────────────────────────── -->
+<div class="sticky-bar">
+  <span>⚡ Oferta expira em:</span>
+  <div class="countdown">
+    <div class="countdown-unit" id="cd-h">01</div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-unit" id="cd-m">59</div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-unit" id="cd-s">59</div>
+  </div>
+  <a href="#oferta" class="sticky-cta">Garantir por R$ 5,90 →</a>
+</div>
+
+<!-- ──────────────────────────────── HERO ──────────────────────────────── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">⭐ +2.347 pessoas já transformaram seus treinos</div>
+    <h1>
+      PARE DE
+      <span class="line-fire">TREINAR</span>
+      NO <span class="line-gold">ESCURO.</span>
+    </h1>
+    <p class="hero-sub">
+      Com <strong>+100 Planilhas Prontas</strong>, você sabe exatamente o que treinar, quantas séries fazer e quando evoluir — direto no celular. <strong>Sem depender de ficha genérica. Sem improvisar.</strong>
+    </p>
+    <div class="hero-price-wrap">
+      <div class="price-from">De R$ 67,00</div>
+      <div class="price-main"><sup>R$</sup> 5,90</div>
+      <div class="price-note">Pagamento único · Acesso vitalício</div>
+    </div>
+    <!-- ⬇️ SUBSTITUA href pelo seu link de checkout -->
+    <a href="#oferta" class="btn btn-fire pulse">🔥 QUERO MINHAS PLANILHAS AGORA</a>
+    <div class="security-note">🔒 Pagamento seguro · Entrega imediata no WhatsApp</div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── PROOF BAR ──────────────────────────────── -->
+<div class="proof-bar">
+  <div class="proof-bar-inner">
+    <div class="proof-stat">
+      <div class="proof-num">2.347+</div>
+      <div class="proof-label">Vidas transformadas</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-num">100+</div>
+      <div class="proof-label">Planilhas prontas</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-num">275+</div>
+      <div class="proof-label">GIFs explicativos</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-num">24h</div>
+      <div class="proof-label">Desafio protocolo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────────────────────── PAIN ──────────────────────────────── -->
+<section class="section pain-bg">
+  <div class="section-inner" style="text-align:center">
+    <span class="section-tag">⚠️ Você se identifica?</span>
+    <h2 class="section-title">ESSES ERROS ESTÃO <span style="color:var(--fire)">TRAVANDO</span> SEU RESULTADO</h2>
+    <p class="section-sub" style="margin:0 auto 0">Se você faz qualquer um desses, seu corpo vai continuar igual nos próximos meses.</p>
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <span class="pain-icon">😵</span>
+        <h3>Chega na academia sem saber o que fazer</h3>
+        <p>Improvisa os exercícios, não tem progressão e perde metade do treino pensando em qual exercício fazer a seguir.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🔁</span>
+        <h3>Muda de treino toda semana</h3>
+        <p>Fica pulando de programa em programa sem respeitar o processo, e nunca vê resultado de nenhum.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📋</span>
+        <h3>Usa a ficha genérica da academia</h3>
+        <p>A mesma ficha que deram pra 50 pessoas. Sem considerar seu nível, objetivo ou frequência semanal.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📉</span>
+        <h3>Meses treinando sem mudança</h3>
+        <p>Treina com esforço mas sem estrutura. Sem periodização, sem sobrecarga progressiva, sem resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── SOLUTION ──────────────────────────────── -->
+<section class="section" style="text-align:center">
+  <div class="section-inner">
+    <span class="section-tag">✅ A solução</span>
+    <h2 class="section-title">TREINO SEM PLANILHA É <span style="color:var(--fire)">TEMPO PERDIDO</span></h2>
+    <div class="solution-box reveal">
+      <h2>Com a planilha certa, você treina com intenção.</h2>
+      <p>Cada série tem um propósito. Cada semana tem uma progressão. Você sabe exatamente o que fazer hoje, amanhã e no mês que vem. <strong>É a diferença entre treinar e treinar certo.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── INSIDE ──────────────────────────────── -->
+<section class="section inside-bg">
+  <div class="section-inner" style="text-align:center">
+    <span class="section-tag">📦 O que você recebe</span>
+    <h2 class="section-title">TUDO QUE VOCÊ PRECISA PARA <span style="color:var(--fire)">CRESCER DE VERDADE</span></h2>
+    <div class="inside-grid reveal">
+      <div class="inside-card">
+        <span class="inside-emoji">📊</span>
+        <div class="inside-big">100+</div>
+        <div class="inside-name">Planilhas de Treinos</div>
+        <p class="inside-desc">Hipertrofia, emagrecimento, força, funcional — do iniciante ao avançado. Prontas pra usar hoje.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-emoji">🎬</span>
+        <div class="inside-big">275+</div>
+        <div class="inside-name">GIFs Explicativos</div>
+        <p class="inside-desc">Cada exercício mostrado em movimento. Nunca mais vai executar errado por falta de referência.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-emoji">📅</span>
+        <div class="inside-big">12</div>
+        <div class="inside-name">Semanas Periodizadas</div>
+        <p class="inside-desc">Planilha de 12 semanas com progressão contínua para nunca mais estagnar.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-emoji">🔥</span>
+        <div class="inside-big">24</div>
+        <div class="inside-name">Dias de Protocolo</div>
+        <p class="inside-desc">Desafio intensivo de 24 dias para resultados visíveis em menos de um mês.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── BONUSES ──────────────────────────────── -->
+<section class="section" style="text-align:center">
+  <div class="section-inner">
+    <div class="bonus-pill">🎁 3 Bônus Exclusivos</div>
+    <h2 class="section-title">GRÁTIS PARA <span style="color:var(--gold)">QUEM COMPRAR HOJE</span></h2>
+    <p class="section-sub" style="margin:0 auto 0">Além do pacote completo, você leva esses bônus sem custo adicional.</p>
+    <div class="bonus-grid reveal">
+      <div class="bonus-card">
+        <span class="bonus-ghost">01</span>
+        <div class="bonus-eyebrow">Bônus 01</div>
+        <h3>250 Receitas Low Carb</h3>
+        <p>Para quem tem dificuldade com dieta. Receitas práticas para manter o foco na alimentação sem sofrimento.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-ghost">02</span>
+        <div class="bonus-eyebrow">Bônus 02</div>
+        <h3>128 Receitas Anabólicas</h3>
+        <p>Alimentação que potencializa o ganho de massa. Sincronizadas com sua planilha para resultado máximo.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-ghost">03</span>
+        <div class="bonus-eyebrow">Bônus 03</div>
+        <h3>50 Receitas Saudáveis</h3>
+        <p>Guia nutritivo completo para quem busca saúde e bem-estar muito além da estética.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── TESTIMONIALS ──────────────────────────────── -->
+<section class="section testi-bg">
+  <div class="section-inner" style="text-align:center">
+    <span class="section-tag">⭐ Depoimentos reais</span>
+    <h2 class="section-title">QUEM JÁ COMPROU <span style="color:var(--fire)">SE SUPEROU</span></h2>
+    <p class="section-sub" style="margin:0 auto 0">Resultados reais de quem decidiu parar de improvisar e treinar com método.</p>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <img src="https://i.ibb.co/Gv5dYCzy/image-Pippit-202606141644-3.png" alt="Depoimento de cliente" loading="lazy">
+      </div>
+      <div class="testi-card">
+        <img src="https://i.ibb.co/VcD8wSnd/image-Pippit-202606141644-2.png" alt="Depoimento de cliente" loading="lazy">
+      </div>
+      <div class="testi-card">
+        <img src="https://i.ibb.co/3mJv3Pcc/image-Pippit-202606141644-1.png" alt="Depoimento de cliente" loading="lazy">
+      </div>
+      <div class="testi-card">
+        <img src="https://i.ibb.co/HTN2ZCw5/image-Pippit-202606141644.png" alt="Depoimento de cliente" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── HOW IT WORKS ──────────────────────────────── -->
+<section class="section how-center">
+  <div class="section-inner">
+    <span class="section-tag">⚡ É simples</span>
+    <h2 class="section-title">ACESSE EM <span style="color:var(--fire)">MENOS DE 2 MINUTOS</span></h2>
+    <div class="steps-row reveal">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h3>Faça o Pedido</h3>
+        <p>Clique no botão, acesse a página de compra segura e finalize em segundos.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h3>Receba no WhatsApp</h3>
+        <p>Enviamos o acesso completo diretamente no seu WhatsApp e e-mail na hora.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h3>Comece Hoje Mesmo</h3>
+        <p>Acesso vitalício. Baixe, use e volte sempre que precisar mudar de treino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── PRICE ──────────────────────────────── -->
+<section id="oferta" class="section price-section-bg">
+  <div class="section-inner" style="text-align:center">
+    <span class="section-tag">🔥 Oferta especial por tempo limitado</span>
+    <h2 class="section-title" style="margin-bottom:40px">SÓ HOJE POR <span style="color:var(--gold)">R$ 5,90</span></h2>
+    <div class="price-box reveal">
+      <div class="discount-label">90% de desconto — hoje somente</div>
+      <div class="price-product">PACOTE COMPLETO</div>
+      <div class="price-was">De R$ 67,00</div>
+      <div class="price-big"><sup>R$</sup> 5,90</div>
+      <div class="price-access">Pagamento único · Acesso vitalício · Entrega imediata</div>
+      <ul class="includes-list">
+        <li><span class="check">✓</span> +100 Planilhas de Treinos</li>
+        <li><span class="check">✓</span> +275 GIFs Explicativos</li>
+        <li><span class="check">✓</span> Planilha Periodizada 12 Semanas</li>
+        <li><span class="check">✓</span> Protocolo Desafio 24 Dias</li>
+        <li><span class="check">✓</span> 250 Receitas Low Carb (Bônus)</li>
+        <li><span class="check">✓</span> 128 Receitas Anabólicas (Bônus)</li>
+        <li><span class="check">✓</span> 50 Receitas Saudáveis (Bônus)</li>
+      </ul>
+      <!-- ⬇️ SUBSTITUA href= pelo seu link real de checkout -->
+      <a href="https://pay.wiapy.com/6a28d57a3f969465e3afd760" class="btn btn-gold pulse">
+        ✅ SIM, QUERO GARANTIR MEU PACOTE AGORA!
+      </a>
+      <div class="security-note" style="margin-top:14px">🔒 Compra segura · Entrega imediata via WhatsApp e E-mail</div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── GUARANTEE ──────────────────────────────── -->
+<div class="guarantee-wrap">
+  <div class="guarantee-box reveal">
+    <span class="guarantee-icon">🛡️</span>
+    <h2>GARANTIA DE 7 DIAS</h2>
+    <p>Se por qualquer motivo você não ficar satisfeito com as planilhas, basta entrar em contato em até 7 dias após a compra e devolvemos 100% do seu dinheiro. Sem burocracia, sem perguntas.</p>
+  </div>
+</div>
+
+<!-- ──────────────────────────────── FAQ ──────────────────────────────── -->
+<section class="faq-bg">
+  <div class="faq-inner">
+    <span class="section-tag" style="display:block;text-align:center">❓ Dúvidas frequentes</span>
+    <h2 class="section-title" style="text-align:center;margin-bottom:40px">PERGUNTAS <span style="color:var(--fire)">FREQUENTES</span></h2>
+    <div class="faq-item">
+      <button class="faq-btn">O que eu recebo exatamente? <span class="faq-plus">+</span></button>
+      <div class="faq-answer"><p>Você recebe +100 planilhas de treino completas, +275 GIFs explicativos, uma planilha periodizada de 12 semanas, o Protocolo Desafio 24 Dias, e os 3 bônus de receitas. Tudo enviado no WhatsApp e e-mail imediatamente após a compra.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn">Como funciona a entrega? <span class="faq-plus">+</span></button>
+      <div class="faq-answer"><p>Após a confirmação do pagamento, você recebe o acesso diretamente no WhatsApp e no e-mail informado na compra. O processo é automático e leva poucos minutos.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn">As planilhas servem para iniciantes? <span class="faq-plus">+</span></button>
+      <div class="faq-answer"><p>Sim! O pacote inclui planilhas para todos os níveis — iniciante, intermediário e avançado. Você escolhe a que melhor se encaixa no seu momento atual e avança conforme evolui.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn">Por quanto tempo tenho acesso? <span class="faq-plus">+</span></button>
+      <div class="faq-answer"><p>O acesso é vitalício. Você paga uma única vez e tem as planilhas para sempre, sem mensalidade ou renovação.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn">E se eu não gostar? <span class="faq-plus">+</span></button>
+      <div class="faq-answer"><p>Você tem 7 dias de garantia total. Se não ficar satisfeito, devolvemos 100% do valor sem qualquer questionamento. Zero risco para você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── FINAL CTA ──────────────────────────────── -->
+<section class="final-section">
+  <div class="section-inner">
+    <h2>SEU PRÓXIMO <span class="fire">TREINO</span><br>COMEÇA AQUI.</h2>
+    <p>Mais de 2.347 pessoas já pararam de improvisar. Por R$ 5,90 — menos que um lanche — você nunca mais chega na academia sem saber o que fazer.</p>
+    <!-- ⬇️ SUBSTITUA href= pelo seu link real de checkout -->
+    <a href="https://pay.wiapy.com/6a28d57a3f969465e3afd760" class="btn btn-fire pulse" style="max-width:500px;margin:0 auto">
+      🔥 QUERO MINHAS PLANILHAS POR R$ 5,90
+    </a>
+    <div class="security-note" style="justify-content:center;margin-top:14px">
+      🔒 Pagamento seguro · Acesso imediato · Garantia de 7 dias
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────── FOOTER ──────────────────────────────── -->
+<footer>
+  <p>© 2026 · Planilhas de Treinos · Todos os direitos reservados<br>
+  Produto digital entregue via WhatsApp e e-mail após confirmação do pagamento.</p>
+</footer>
+
+<!-- ──────────────────────────────── SCRIPTS ──────────────────────────────── -->
+<script>
+  // COUNTDOWN — 1h 59m 59s session-based
+  (function() {
+    let total = 1 * 3600 + 59 * 60 + 59;
+    const H = document.getElementById('cd-h');
+    const M = document.getElementById('cd-m');
+    const S = document.getElementById('cd-s');
+    function tick() {
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      H.textContent = String(h).padStart(2,'0');
+      M.textContent = String(m).padStart(2,'0');
+      S.textContent = String(s).padStart(2,'0');
+      if (total-- <= 0) clearInterval(timer);
+    }
+    tick();
+    const timer = setInterval(tick, 1000);
+  })();
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // FAQ ACCORDION
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
